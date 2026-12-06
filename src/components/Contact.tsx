@@ -14,9 +14,7 @@ export function Contact() {
             <span>Contact</span>
           </p>
           <h2 id="contact-title">Johannesburg</h2>
-          <p className="body about">
-            {site.name} is in {site.location}. The clock is {site.timezoneLabel}.
-          </p>
+          <p className="body about">{site.name} is in {site.location}.</p>
           <dl className="contact-list">
             <div className="contact-row">
               <dt>Place</dt>

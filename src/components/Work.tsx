@@ -23,7 +23,7 @@ export function Work() {
           </p>
           <h2 id="work-title">Four builds</h2>
           <p className="section-intro">
-            A fireplace business, a marketplace, a shop assistant and a student community.
+            A fireplace business, a marketplace, a shop assistant and a student community
           </p>
         </div>
         <div className="projects">

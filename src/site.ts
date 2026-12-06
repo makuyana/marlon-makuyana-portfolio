@@ -33,11 +33,11 @@ export const site = {
 
   headline: "Software and fireplaces, from a workshop in Johannesburg",
   intro:
-    "Marlon Amos Makuyana runs Felonzo Fireplaces and builds tools for South African shops and students.",
+    "Marlon Amos Makuyana runs Felonzo Fireplaces and builds tools for South African shops and students",
 
   about: [
     "Marlon Amos Makuyana works from Johannesburg. He runs Felonzo Fireplaces and redesigned the business website. The same practice shows up in the software: a marketplace in the hand, a WhatsApp assistant for a small shop, and a student community with classrooms.",
-    "The list below is the tools those projects use.",
+    "These are the tools those projects use.",
   ],
 
   skills: [
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     stack: "Website",
     href: "",
     linkLabel: "",
-    caption: "A study of the business site, drawn for this page.",
+    caption: "A study of the business site, drawn for this page",
     preview: "fireplace",
     scene: {
       name: "Felonzo",
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     stack: "Expo · React Native · Express · Postgres · Supabase · Render",
     href: "https://github.com/makuyana/felonzoBuy",
     linkLabel: "Source on GitHub",
-    caption: "Browse, with the demo listings from the repo. Prices are the seed prices.",
+    caption: "Browse, with the demo listings from the repo. Prices are the seed prices",
     preview: "phone",
     scene: {
       count: "4 listed",
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     stack: "AI agents · WhatsApp",
     href: "",
     linkLabel: "",
-    caption: "A sample thread. Not a live shop.",
+    caption: "A sample thread. Not a live shop",
     preview: "whatsapp",
     scene: {
       title: "SmartStock",
@@ -246,7 +246,7 @@ export const projects: Project[] = [
     href: "https://github.com/makuyana/StudyChommie",
     linkLabel: "Source on GitHub",
     caption:
-      "Preview of a hosted classroom for the COS1511 room in the demo seed. Scores are a sample, not a live board.",
+      "Preview of a hosted classroom for the COS1511 room in the demo seed. Scores are a sample, not a live board",
     preview: "classroom",
     scene: {
       room: "Intro to Programming",

@@ -24,7 +24,7 @@ export function Hero() {
       </div>
       <figure className="hero-visual hero-in d4">
         <Hearth />
-        <figcaption>Section through a hearth. The bars follow the pointer.</figcaption>
+        <figcaption>Section through a hearth. The bars follow the pointer</figcaption>
       </figure>
     </section>
   );
