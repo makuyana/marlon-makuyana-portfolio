@@ -238,15 +238,16 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 48px;
-  align-items: center;
+  align-items: stretch;
   min-height: calc(100svh - 64px);
-  padding: 48px 0 64px;
+  padding: 48px 0 48px;
 }
 
 .hero-copy {
   max-width: 560px;
+  align-self: center;
 }
 
 .hero h1 {
@@ -316,12 +317,15 @@ a {
 .hero-visual {
   margin: 0;
   justify-self: end;
-  width: min(100%, 480px);
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
 }
 
 .hearth {
   width: 100%;
-  aspect-ratio: 5 / 4;
+  flex: 1;
+  min-height: 440px;
   cursor: crosshair;
   border-radius: 16px;
   overflow: hidden;
@@ -1192,6 +1196,12 @@ a {
     width: min(100%, 420px);
   }
 
+  .hearth {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
+
   .project.is-flip .project-copy {
     order: 0;
   }
@@ -1291,8 +1301,16 @@ a {
 
 .band .project {
   border: 0;
-  margin: 0;
   padding: 0;
+}
+
+.project.is-flip .stage.stage-wide,
+.stage-wide {
+  align-items: stretch;
+}
+
+.stage-wide .browser {
+  width: 100%;
 }
 
 .band .index,
