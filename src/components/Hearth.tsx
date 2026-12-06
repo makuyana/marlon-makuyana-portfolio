@@ -1,23 +1,10 @@
 import { useEffect, useRef } from "react";
 import { ease } from "../ease";
+import { palette } from "../site";
 import { formatSast } from "./Clock";
 
-const BASE = [0.28, 0.36, 0.32, 0.48, 0.44, 0.62, 0.55, 0.74, 0.66, 0.9, 0.74, 0.58, 0.4, 0.3];
-const SHEET_W = 400;
-const SHEET_H = 520;
-
-function targetHeight(index: number, heat: number) {
-  const x = index / (BASE.length - 1);
-  const delta = x - heat;
-  const bump = Math.exp(-delta * delta * 22) * 0.28;
-  return Math.min(1, BASE[index] * 0.86 + bump);
-}
-
-function barFill(height: number) {
-  if (height > 0.78) return "#9a3412";
-  if (height > 0.55) return "#c4622d";
-  return "#c4b5a4";
-}
+const COLORS = [palette.fire, palette.market, palette.signal, palette.study];
+const COUNT = 36;
 
 function draw(
   ctx: CanvasRenderingContext2D,
@@ -26,113 +13,30 @@ function draw(
   bars: number[],
   time: string,
 ) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = "#10120e";
+  ctx.fillRect(0, 0, width, height);
 
-  const scale = Math.min(width / SHEET_W, height / SHEET_H);
-  ctx.save();
-  ctx.translate((width - SHEET_W * scale) / 2, (height - SHEET_H * scale) / 2);
-  ctx.scale(scale, scale);
-  ctx.lineJoin = "miter";
+  const gap = Math.max(4, width / 140);
+  const barWidth = (width - gap * (COUNT + 1)) / COUNT;
+  const floor = height - 36;
+  const maxHeight = height * 0.78;
 
-  ctx.strokeStyle = "rgba(31, 27, 22, 0.28)";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(18.5, 14.5, 363, 491);
-
-  ctx.fillStyle = "#3a322c";
-  ctx.fillRect(132, 40, 136, 312);
-
-  ctx.strokeStyle = "rgba(247, 244, 238, 0.09)";
-  ctx.beginPath();
-  for (let y = 58; y < 188; y += 16) {
-    ctx.moveTo(132, y + 0.5);
-    ctx.lineTo(268, y + 0.5);
-  }
-  ctx.stroke();
-
-  ctx.fillStyle = "#2c2622";
-  ctx.fillRect(84, 196, 164, 16);
-
-  ctx.fillStyle = "#4a4038";
-  ctx.fillRect(48, 352, 236, 36);
-  ctx.fillStyle = "rgba(247, 244, 238, 0.14)";
-  ctx.fillRect(48, 369, 236, 1);
-
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.fillStyle = "#000";
-  ctx.fillRect(176, 40, 40, 100);
-  ctx.beginPath();
-  ctx.moveTo(176, 140);
-  ctx.lineTo(216, 140);
-  ctx.lineTo(240, 188);
-  ctx.lineTo(152, 188);
-  ctx.closePath();
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(154, 220);
-  ctx.lineTo(214, 220);
-  ctx.lineTo(240, 262);
-  ctx.lineTo(240, 352);
-  ctx.lineTo(146, 352);
-  ctx.lineTo(146, 246);
-  ctx.closePath();
-  ctx.fill();
-  ctx.globalCompositeOperation = "source-over";
-
-  ctx.fillStyle = "#241e1a";
-  ctx.beginPath();
-  ctx.moveTo(208, 236);
-  ctx.lineTo(240, 268);
-  ctx.lineTo(240, 352);
-  ctx.lineTo(204, 352);
-  ctx.closePath();
-  ctx.fill();
-
-  const box = { x: 152, y: 246, w: 78, h: 100 };
-  const gap = 3;
-  const barWidth = (box.w - gap * (bars.length - 1)) / bars.length;
   bars.forEach((value, index) => {
-    const barHeight = Math.max(6, value * box.h);
-    const x = box.x + index * (barWidth + gap);
-    const y = box.y + box.h - barHeight;
-    ctx.fillStyle = barFill(value);
-    ctx.fillRect(x, y, barWidth, barHeight);
+    const barHeight = Math.max(8, value * maxHeight);
+    const x = gap + index * (barWidth + gap);
+    ctx.fillStyle = COLORS[index % COLORS.length];
+    ctx.fillRect(x, floor - barHeight, barWidth, barHeight);
   });
-
-  ctx.strokeStyle = "rgba(31, 27, 22, 0.4)";
-  ctx.beginPath();
-  ctx.moveTo(148, 346.5);
-  ctx.lineTo(236, 346.5);
-  ctx.moveTo(148, 351.5);
-  ctx.lineTo(232, 351.5);
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(31, 27, 22, 0.35)";
-  ctx.beginPath();
-  ctx.moveTo(32, 388.5);
-  ctx.lineTo(348, 388.5);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(32, 416.5);
-  ctx.lineTo(368, 416.5);
-  ctx.moveTo(248, 416.5);
-  ctx.lineTo(248, 492);
-  ctx.stroke();
 
   ctx.font = "400 12px 'IBM Plex Mono', ui-monospace, monospace";
   ctx.textBaseline = "top";
-  ctx.fillStyle = "#5e554a";
-  ctx.fillText("Hearth section", 32, 430);
-  ctx.fillText("Johannesburg", 32, 450);
-  ctx.fillStyle = "#9a3412";
-  ctx.fillText(time, 32, 470);
-  ctx.fillStyle = "#6f675c";
-  ctx.fillText("Sheet 01", 262, 430);
-  ctx.fillText("As drawn", 262, 450);
-
-  ctx.restore();
+  ctx.fillStyle = "#c9c2b6";
+  ctx.fillText("Johannesburg", 16, 16);
+  ctx.fillStyle = palette.fire;
+  ctx.fillText(time, 16, 34);
 }
 
 export function Hearth() {
@@ -143,22 +47,28 @@ export function Hearth() {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
-    const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d", { alpha: false });
     if (!context) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let heat = 0.64;
-    const heights = BASE.map((_, index) => (reduce ? targetHeight(index, heat) : 0));
-    const targets = BASE.map((_, index) => targetHeight(index, heat));
-    const introStart = performance.now();
+    let heat = 0.55;
     let visible = true;
     let frame = 0;
     let running = false;
+    const started = performance.now();
+    let clock = formatSast();
 
     const paint = (now: number) => {
-      const intro = reduce ? 1 : ease(Math.min(1, (now - introStart) / 720));
+      const intro = reduce ? 1 : ease(Math.min(1, (now - started) / 800));
+      const seconds = reduce ? 0.9 : (now - started) / 1000;
+      const values = Array.from({ length: COUNT }, (_, index) => {
+        const x = index / (COUNT - 1);
+        const wave = 0.34 + 0.4 * (0.5 + 0.5 * Math.sin(seconds * 1.35 + index * 0.42));
+        const bump = Math.exp(-(x - heat) * (x - heat) * 16) * 0.26;
+        return Math.min(1, (wave + bump) * intro);
+      });
       const rect = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const width = Math.max(1, rect.width);
       const height = Math.max(1, rect.height);
       const storeW = Math.round(width * dpr);
@@ -167,59 +77,44 @@ export function Hearth() {
         canvas.width = storeW;
         canvas.height = storeH;
       }
-      draw(
-        context,
-        width,
-        height,
-        heights.map((value) => value * intro),
-        formatSast(),
-      );
-      return intro;
+      draw(context, width, height, values, clock);
     };
 
     const tick = (now: number) => {
       running = true;
-      const intro = paint(now);
-      let moving = intro < 1;
-      if (!reduce) {
-        for (let index = 0; index < heights.length; index += 1) {
-          const next = heights[index] + (targets[index] - heights[index]) * 0.16;
-          if (Math.abs(targets[index] - next) > 0.004) moving = true;
-          heights[index] = Math.abs(targets[index] - next) > 0.004 ? next : targets[index];
-        }
+      if (!visible) {
+        running = false;
+        return;
       }
-      if (moving && visible) frame = requestAnimationFrame(tick);
-      else running = false;
+      paint(now);
+      if (reduce) {
+        running = false;
+        return;
+      }
+      frame = requestAnimationFrame(tick);
     };
 
     const start = () => {
       if (!running && visible) frame = requestAnimationFrame(tick);
     };
 
-    const setHeat = (next: number) => {
-      heat = Math.min(1, Math.max(0, next));
-      BASE.forEach((_, index) => {
-        targets[index] = targetHeight(index, heat);
-        if (reduce) heights[index] = targets[index];
-      });
-      if (reduce) paint(performance.now());
-      else start();
-    };
-
     const onPointer = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0) return;
-      setHeat((event.clientX - rect.left) / rect.width);
+      heat = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      if (reduce) paint(performance.now());
     };
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      setHeat(heat + (event.key === "ArrowRight" ? 0.08 : -0.08));
+      heat = Math.min(1, Math.max(0, heat + (event.key === "ArrowRight" ? 0.08 : -0.08)));
+      if (reduce) paint(performance.now());
     };
 
-    const clock = window.setInterval(() => {
-      if (!running) paint(performance.now());
+    const clockId = window.setInterval(() => {
+      clock = formatSast();
+      if (reduce || !running) paint(performance.now());
     }, 30_000);
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -238,7 +133,7 @@ export function Hearth() {
 
     return () => {
       cancelAnimationFrame(frame);
-      window.clearInterval(clock);
+      window.clearInterval(clockId);
       observer.disconnect();
       resize.disconnect();
       wrap.removeEventListener("pointermove", onPointer);
@@ -252,7 +147,7 @@ export function Hearth() {
       ref={wrapRef}
       tabIndex={0}
       role="img"
-      aria-label="Section drawing of a fireplace. Bars in the opening follow the pointer, like stock in a grate. Arrow keys move the heat."
+      aria-label="A moving grate of four colours: fire, market gold, shop green and study blue. The bars follow the pointer. Arrow keys move the heat."
     >
       <canvas ref={canvasRef} />
     </div>

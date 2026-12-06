@@ -1,25 +1,25 @@
-type Props = {
-  className?: string;
-  title?: string;
-};
+import { palette } from "../site";
 
-/** Fireplace mark from FelonzoBuy. The signature on this page. */
-export function Mark({ className, title }: Props) {
+const bars = [
+  { color: palette.fire, y: 2, h: 14 },
+  { color: palette.market, y: 6, h: 10 },
+  { color: palette.signal, y: 0, h: 16 },
+  { color: palette.study, y: 8, h: 8 },
+];
+
+/** Four project colours, in the same order as the hero grate. */
+export function Mark({ className }: { className?: string }) {
   return (
     <svg
       className={className ?? "mark"}
-      viewBox="0 0 64 64"
-      width="20"
-      height="20"
-      aria-hidden={title ? undefined : true}
-      role={title ? "img" : undefined}
-      aria-label={title}
+      viewBox="0 0 26 16"
+      width="26"
+      height="16"
+      aria-hidden="true"
     >
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M26 6h12v8H26zM8 14h48v32H8zM18 40V32a14 9 0 0 1 28 0v8H18zM4 46h56v8H4z"
-      />
+      {bars.map((bar, index) => (
+        <rect key={bar.color} x={index * 7} y={bar.y} width="5" height={bar.h} fill={bar.color} />
+      ))}
     </svg>
   );
 }

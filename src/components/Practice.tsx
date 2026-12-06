@@ -1,4 +1,4 @@
-import { site } from "../site";
+import { palette, site } from "../site";
 import { Mark } from "./Mark";
 
 export function Practice() {
@@ -18,9 +18,19 @@ export function Practice() {
           ))}
         </div>
         <dl className="skills" data-reveal>
-          {site.skills.map((skill) => (
+          {site.skills.map((skill, index) => (
             <div className="skill" key={skill.name}>
-              <dt>{skill.name}</dt>
+              <dt>
+                <span
+                  className="tick"
+                  style={{
+                    background: [palette.fire, palette.market, palette.signal, palette.study][
+                      index % 4
+                    ],
+                  }}
+                />
+                {skill.name}
+              </dt>
               <dd>{skill.where}</dd>
             </div>
           ))}
