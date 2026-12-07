@@ -4,7 +4,7 @@ import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
 import { Practice } from "./components/Practice";
 import { Seo } from "./components/Seo";
-import { HueRail, Work } from "./components/Work";
+import { Work } from "./components/Work";
 import { useMotion } from "./motion";
 
 export function App() {
@@ -17,7 +17,6 @@ export function App() {
         Skip to content
       </a>
       <Nav />
-      <HueRail />
       <main id="content">
         <Hero />
         <Work />

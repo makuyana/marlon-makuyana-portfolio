@@ -18,17 +18,10 @@ export function Practice() {
           ))}
         </div>
         <dl className="skills" data-reveal>
-          {site.skills.map((skill, index) => (
+          {site.skills.map((skill) => (
             <div className="skill" key={skill.name}>
               <dt>
-                <span
-                  className="tick"
-                  style={{
-                    background: [palette.fire, palette.market, palette.signal, palette.study][
-                      index % 4
-                    ],
-                  }}
-                />
+                <span className="tick" style={{ background: palette.accent }} />
                 {skill.name}
               </dt>
               <dd>{skill.where}</dd>

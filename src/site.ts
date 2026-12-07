@@ -57,17 +57,45 @@ export const site = {
   ],
 } as const;
 
-/** Section colours. Edit these to recolour the page without touching components. */
+/**
+ * The only colours on the page. Components read these.
+ * Navy field, slate for secondary text, one blue for links, buttons and the hero.
+ */
 export const palette = {
-  fire: "#ff4b1f",
-  fireInk: "#1a0903",
-  market: "#ffe14a",
-  marketInk: "#1a1400",
-  signal: "#1ed760",
-  signalInk: "#04150c",
-  study: "#2a52e8",
-  studyInk: "#f4f7ff",
+  bg: "#0b1220",
+  raised: "#111a2e",
+  card: "#162033",
+  ink: "#f8fafc",
+  secondary: "#94a3b8",
+  muted: "#7d8da3",
+  line: "rgba(148, 163, 184, 0.22)",
+  accent: "#3b82f6",
+  accentHover: "#60a5fa",
+  accentInk: "#0b1220",
+  slate: "#334155",
+  slateMid: "#475569",
 } as const;
+
+export function applyPalette() {
+  const root = document.documentElement;
+  const tokens: Record<string, string> = {
+    "--bg": palette.bg,
+    "--raised": palette.raised,
+    "--card": palette.card,
+    "--ink": palette.ink,
+    "--secondary": palette.secondary,
+    "--muted": palette.muted,
+    "--line": palette.line,
+    "--accent": palette.accent,
+    "--accent-hover": palette.accentHover,
+    "--accent-ink": palette.accentInk,
+    "--slate": palette.slate,
+    "--slate-mid": palette.slateMid,
+  };
+  for (const [name, value] of Object.entries(tokens)) {
+    root.style.setProperty(name, value);
+  }
+}
 
 export type ListingArt = "grate" | "bicycle" | "repair" | "tutor";
 
@@ -81,8 +109,6 @@ export type Project =
       href: string;
       linkLabel: string;
       caption: string;
-      color: string;
-      ink: string;
       preview: "fireplace";
       scene: {
         name: string;
@@ -99,8 +125,6 @@ export type Project =
       href: string;
       linkLabel: string;
       caption: string;
-      color: string;
-      ink: string;
       preview: "phone";
       scene: {
         count: string;
@@ -123,8 +147,6 @@ export type Project =
       href: string;
       linkLabel: string;
       caption: string;
-      color: string;
-      ink: string;
       preview: "whatsapp";
       scene: {
         title: string;
@@ -142,8 +164,6 @@ export type Project =
       href: string;
       linkLabel: string;
       caption: string;
-      color: string;
-      ink: string;
       preview: "classroom";
       scene: {
         room: string;
@@ -163,8 +183,6 @@ export const projects: Project[] = [
     href: "",
     linkLabel: "",
     caption: "A study of the business site, drawn for this page",
-    color: palette.fire,
-    ink: palette.fireInk,
     preview: "fireplace",
     scene: {
       name: "Felonzo",
@@ -181,8 +199,6 @@ export const projects: Project[] = [
     href: "https://github.com/makuyana/felonzoBuy",
     linkLabel: "Source on GitHub",
     caption: "Browse, with the demo listings from the repo. Prices are the seed prices",
-    color: palette.market,
-    ink: palette.marketInk,
     preview: "phone",
     scene: {
       count: "4 listed",
@@ -231,8 +247,6 @@ export const projects: Project[] = [
     href: "",
     linkLabel: "",
     caption: "A sample thread. Not a live shop",
-    color: palette.signal,
-    ink: palette.signalInk,
     preview: "whatsapp",
     scene: {
       title: "SmartStock",
@@ -273,8 +287,6 @@ export const projects: Project[] = [
     linkLabel: "Source on GitHub",
     caption:
       "Preview of a hosted classroom for the COS1511 room in the demo seed. Scores are a sample, not a live board",
-    color: palette.study,
-    ink: palette.studyInk,
     preview: "classroom",
     scene: {
       room: "Intro to Programming",

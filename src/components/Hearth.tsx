@@ -3,8 +3,13 @@ import { ease } from "../ease";
 import { palette } from "../site";
 import { formatSast } from "./Clock";
 
-const COLORS = [palette.fire, palette.market, palette.signal, palette.study];
-const COUNT = 36;
+const COUNT = 32;
+
+function barFill(value: number) {
+  if (value > 0.72) return palette.accent;
+  if (value > 0.5) return palette.slateMid;
+  return palette.slate;
+}
 
 function draw(
   ctx: CanvasRenderingContext2D,
@@ -15,27 +20,26 @@ function draw(
 ) {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#10120e";
+  ctx.fillStyle = palette.card;
   ctx.fillRect(0, 0, width, height);
 
-  const gap = Math.max(4, width / 140);
+  const gap = Math.max(4, width / 160);
   const barWidth = (width - gap * (COUNT + 1)) / COUNT;
-  const floor = height - 36;
-  const maxHeight = height * 0.78;
+  const floor = height - 28;
+  const maxHeight = height * 0.7;
 
   bars.forEach((value, index) => {
-    const barHeight = Math.max(8, value * maxHeight);
+    const barHeight = Math.max(6, value * maxHeight);
     const x = gap + index * (barWidth + gap);
-    ctx.fillStyle = COLORS[index % COLORS.length];
+    ctx.fillStyle = barFill(value);
     ctx.fillRect(x, floor - barHeight, barWidth, barHeight);
   });
 
   ctx.font = "400 12px 'IBM Plex Mono', ui-monospace, monospace";
   ctx.textBaseline = "top";
-  ctx.fillStyle = "#c9c2b6";
+  ctx.fillStyle = palette.secondary;
   ctx.fillText("Johannesburg", 16, 16);
-  ctx.fillStyle = palette.fire;
+  ctx.fillStyle = palette.accent;
   ctx.fillText(time, 16, 34);
 }
 
@@ -51,7 +55,7 @@ export function Hearth() {
     if (!context) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let heat = 0.55;
+    let heat = 0.62;
     let visible = true;
     let frame = 0;
     let running = false;
@@ -59,12 +63,12 @@ export function Hearth() {
     let clock = formatSast();
 
     const paint = (now: number) => {
-      const intro = reduce ? 1 : ease(Math.min(1, (now - started) / 800));
-      const seconds = reduce ? 0.9 : (now - started) / 1000;
+      const intro = reduce ? 1 : ease(Math.min(1, (now - started) / 900));
+      const seconds = reduce ? 1.1 : (now - started) / 1000;
       const values = Array.from({ length: COUNT }, (_, index) => {
         const x = index / (COUNT - 1);
-        const wave = 0.34 + 0.4 * (0.5 + 0.5 * Math.sin(seconds * 1.35 + index * 0.42));
-        const bump = Math.exp(-(x - heat) * (x - heat) * 16) * 0.26;
+        const wave = 0.46 + 0.18 * Math.sin(seconds * 0.7 + index * 0.34);
+        const bump = Math.exp(-(x - heat) * (x - heat) * 14) * 0.14;
         return Math.min(1, (wave + bump) * intro);
       });
       const rect = wrap.getBoundingClientRect();
@@ -108,7 +112,7 @@ export function Hearth() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      heat = Math.min(1, Math.max(0, heat + (event.key === "ArrowRight" ? 0.08 : -0.08)));
+      heat = Math.min(1, Math.max(0, heat + (event.key === "ArrowRight" ? 0.06 : -0.06)));
       if (reduce) paint(performance.now());
     };
 
@@ -147,7 +151,7 @@ export function Hearth() {
       ref={wrapRef}
       tabIndex={0}
       role="img"
-      aria-label="A moving grate of four colours: fire, market gold, shop green and study blue. The bars follow the pointer. Arrow keys move the heat."
+      aria-label="A quiet bar field in navy and blue. The bars follow the pointer. Arrow keys move the emphasis."
     >
       <canvas ref={canvasRef} />
     </div>

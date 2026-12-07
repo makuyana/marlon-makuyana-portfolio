@@ -19,16 +19,16 @@ No client logos, testimonials, traffic numbers or employers are on the page. Non
 ## Direction
 
 - **Product.** The first link Marlon sends when someone asks what he builds: software, and a fireplace business, from Johannesburg.
-- **Character.** Exact, hands-on, and loud in the colour.
-- **World.** Night in Johannesburg, so the work can be bright. The page is a dark field. Each build arrives as its own solid colour: fire orange, market gold, shop green, study blue.
+- **Character.** Exact, hands-on, restrained.
+- **World.** A deep navy field, the colour of a night desk. One blue is the only accent. Projects are told apart by what they show, not by a different hue.
 - **Moments.**
-  1. The hero grate is a canvas of those four colours. The bars keep a slow wave and lean toward the pointer. Johannesburg and the live SAST time sit in the corner.
-  2. Scrolling moves through full-bleed colour blocks, one per project, with the product frame sitting on that colour. Felonzo Fireplaces is fire, FelonzoBuy is gold, SmartStock is a WhatsApp green, StudyChommie is electric blue.
-- **Signature.** Four bars, one per project colour, in the favicon, the nav, and the night-section labels.
+  1. The hero is a bar field in navy, slate and that one blue. The motion is a slow wave. The pointer shifts the emphasis. Johannesburg and the live SAST time sit in the corner.
+  2. The four projects share one treatment: type on the left or right, the product frame beside it, a hairline between them.
+- **Signature.** Three bars in the accent blue, used as the favicon and beside section labels.
 
-This replaces the earlier single-ember paper sheet. Marlon asked for a portfolio that does not look like his other sites. Colour is allowed to be confident. It is still flat colour, not a purple-to-blue glow, not gradient text, not sparkle.
+Marlon asked for this after the multi-colour version. One palette, professional, the same on every section.
 
-Idea: on this page, the four builds are four colours, and the hero is the grate where they move together.
+Idea: on this page, the work sits in one navy room, and the only colour that moves is a single blue.
 
 Competitor test: “a developer portfolio with a gradient name and three cards” still fits any other person. A hearth section whose fire is inventory does not.
 
@@ -40,26 +40,24 @@ Competitor test: “a developer portfolio with a gradient name and three cards�
 
 ## Tokens
 
-Dark field, then four solid hues. Hex values also live in `palette` inside `src/site.ts`.
+One palette. The values live in `palette` in `src/site.ts`, and the page reads them from there.
 
 | Role | Value |
 | --- | --- |
-| Page | `#0c0e0b` |
-| Card | `#171915` |
-| Raised | `#24261f` |
-| Ink | `#f6f1e6` |
-| Secondary | `#c9c2b6` |
-| Muted | `#9c958a` |
-| Fireplaces | `#ff4b1f` on `#1a0903` |
-| FelonzoBuy | `#ffe14a` on `#1a1400` |
-| SmartStock | `#1ed760` on `#04150c` |
-| StudyChommie | `#2a52e8` on `#f4f7ff` |
+| Page | `#0b1220` |
+| Raised | `#111a2e` |
+| Card | `#162033` |
+| Ink | `#f8fafc` |
+| Secondary | `#94a3b8` |
+| Muted | `#7d8da3` |
+| Accent | `#3b82f6` |
+| Text on the accent | `#0b1220` |
 
-Text on each band is the ink listed with it, and both pairings clear 4.5:1. The night page uses cream on near-black.
+Near-white and slate on navy clear 4.5:1. Navy text on the blue button does too. The accent as a link on navy also clears it.
 
 Type stays Newsreader, Instrument Sans, and IBM Plex Mono. Weights stay 400–600. Sentence case.
 
-Easing stays `cubic-bezier(0.22, 1, 0.36, 1)`. The grate animates with transform-free canvas paints and pauses off screen. Scroll reveals and hover lifts use transform and opacity. `prefers-reduced-motion` holds the grate on one frame and drops the reveals. Lenis still runs for a mouse only.
+Easing stays `cubic-bezier(0.22, 1, 0.36, 1)`. The hero bars move slowly and pause off screen. `prefers-reduced-motion` holds them on one frame. Hover lifts are 4px, transform only. Lenis still runs for a mouse only.
 
 ## What this page refuses
 

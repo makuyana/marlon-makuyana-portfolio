@@ -2,7 +2,7 @@
 
 Personal site for Marlon Amos Makuyana. Static, built with Vite and React.
 
-The page is a dark field. Each build has its own colour: fire for Felonzo Fireplaces, gold for FelonzoBuy, green for SmartStock, blue for StudyChommie. The hero is a moving grate in those four colours. The direction is written in [DESIGN.md](DESIGN.md).
+The page uses one navy palette with a single blue accent. The hero is a quiet bar field in those tones. The direction is written in [DESIGN.md](DESIGN.md).
 
 ## Run it on Windows Git Bash
 
@@ -44,7 +44,7 @@ Empty email, LinkedIn, WhatsApp and photo stay visible as placeholders so you ca
 
 Project order is the order of the `projects` array. Listing titles, the WhatsApp thread and the classroom week are in the same file. Those scenes are previews, not live shops or classes.
 
-The four section colours are `palette` at the top of `src/site.ts`. Each project uses `color` and `ink` from that palette.
+Every colour on the page comes from `palette` at the top of `src/site.ts`.
 
 ## Deploy for free
 
