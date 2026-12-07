@@ -19,14 +19,16 @@ No client logos, testimonials, traffic numbers or employers are on the page. Non
 ## Direction
 
 - **Product.** The first link Marlon sends when someone asks what he builds: software, and a fireplace business, from Johannesburg.
-- **Character.** Exact, hands-on, a little warm.
-- **World.** A drawing sheet in a Highveld workshop. Plaster-warm paper, charcoal ink, cut masonry, one ember. The firebox is where the heat and the stock live.
+- **Character.** Exact, hands-on, restrained.
+- **World.** A deep navy field, the colour of a night desk. One blue is the only accent. Projects are told apart by what they show, not by a different hue.
 - **Moments.**
-  1. The hero is an interactive section through a hearth. Cut brick is dark poche. The opening is paper. Bars in the opening are a stock of heat and follow the pointer. A title block carries Johannesburg and the live SAST time.
-  2. Each project is shown as itself, in a frame: the Felonzo site as a page with a fireplace elevation, FelonzoBuy as the browse screen of the app, SmartStock as a WhatsApp thread beside its agents, StudyChommie as a ruled classroom week and a leaderboard.
-- **Signature.** The Felonzo fireplace mark (chimney, opening, hearth), in ember, used as the favicon, the nav mark, and the mark before every section label. One mark, not a set of icons.
+  1. The hero is a bar field in navy, slate and that one blue. The motion is a slow wave. The pointer shifts the emphasis. Johannesburg and the live SAST time sit in the corner.
+  2. The four projects share one treatment: type on the left or right, the product frame beside it, a hairline between them.
+- **Signature.** Three bars in the accent blue, used as the favicon and beside section labels.
 
-Idea: on this page, a fireplace section becomes the instrument. The flue is a title block, the fire is stock, and the projects sit on the sheet like drawings pinned beside it.
+Marlon asked for this after the multi-colour version. One palette, professional, the same on every section.
+
+Idea: on this page, the work sits in one navy room, and the only colour that moves is a single blue.
 
 Competitor test: “a developer portfolio with a gradient name and three cards” still fits any other person. A hearth section whose fire is inventory does not.
 
@@ -38,26 +40,24 @@ Competitor test: “a developer portfolio with a gradient name and three cards�
 
 ## Tokens
 
-Warm ramp, landing page (the world is plaster and soot):
+One palette. The values live in `palette` in `src/site.ts`, and the page reads them from there.
 
 | Role | Value |
 | --- | --- |
-| Page | `#f7f4ee` |
-| Card | `#fdfbf7` |
-| Raised | `#efe9df` |
-| Ink | `#1f1b16` |
-| Secondary | `#5e554a` |
-| Muted | `#6f675c` |
-| Hairline | ink at 8% |
-| Accent | `#9a3412` (the ember already used in FelonzoBuy) |
+| Page | `#0b1220` |
+| Raised | `#111a2e` |
+| Card | `#162033` |
+| Ink | `#f8fafc` |
+| Secondary | `#94a3b8` |
+| Muted | `#7d8da3` |
+| Accent | `#3b82f6` |
+| Text on the accent | `#0b1220` |
 
-Accent on the page and white on the accent both clear 4.5:1. The primary button is ink, not ember, so the accent stays on the mark, the fire, and focus.
+Near-white and slate on navy clear 4.5:1. Navy text on the blue button does too. The accent as a link on navy also clears it.
 
-Type: Newsreader for headlines (500), Instrument Sans for the interface (400–500, 600 only on the nav wordmark), IBM Plex Mono for the sheet, indexes and time. StudyChommie previews use Space Grotesk, because that is the product’s face. Weights stay in 400–600. Sentence case. Display tracking no tighter than `-0.02em`.
+Type stays Newsreader, Instrument Sans, and IBM Plex Mono. Weights stay 400–600. Sentence case.
 
-Easing, everywhere: `cubic-bezier(0.22, 1, 0.36, 1)`. Durations 160ms for hover and press, 420ms for entrances, 8px rise, stagger 50ms, at most six items. Lenis runs for a fine pointer only. Touch keeps native scrolling so mid-range phones stay at 60fps. `prefers-reduced-motion` removes the intro, the scroll motion, the hearth animation and Lenis.
-
-Product color stays inside the frames. WhatsApp green and StudyChommie lime do not leak into the navigation, the page or the buttons.
+Easing stays `cubic-bezier(0.22, 1, 0.36, 1)`. The hero bars move slowly and pause off screen. `prefers-reduced-motion` holds them on one frame. Hover lifts are 4px, transform only. Lenis still runs for a mouse only.
 
 ## What this page refuses
 

@@ -51,7 +51,8 @@ export function useMotion() {
       revealNodes.forEach((node) => revealObserver?.observe(node));
     }
 
-    const sections = ["work", "practice", "contact"]
+    const projectIds = new Set(["felonzo-fireplaces", "felonzobuy", "smartstock", "studychommie"]);
+    const sections = ["work", "practice", "contact", ...projectIds]
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => node instanceof HTMLElement);
 
@@ -61,13 +62,18 @@ export function useMotion() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (!visible) return;
+        const id = visible.target.id;
+        const navId = projectIds.has(id) ? "work" : id;
         document.querySelectorAll<HTMLElement>("[data-nav]").forEach((link) => {
-          const on = link.dataset.nav === visible.target.id;
-          if (on) link.setAttribute("aria-current", "true");
+          if (link.dataset.nav === navId) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+        document.querySelectorAll<HTMLElement>("[data-hue]").forEach((link) => {
+          if (link.dataset.hue === id) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
         });
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.3, 0.6] },
+      { rootMargin: "-30% 0px -45% 0px", threshold: [0.15, 0.35, 0.6] },
     );
     sections.forEach((section) => spy.observe(section));
 

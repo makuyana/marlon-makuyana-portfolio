@@ -2,7 +2,7 @@
 
 Personal site for Marlon Amos Makuyana. Static, built with Vite and React.
 
-The page is a drawing sheet from a Johannesburg workshop: warm paper, one ember accent, and a fireplace section whose bars follow the pointer. Project frames show Felonzo Fireplaces, FelonzoBuy, SmartStock AI and StudyChommie. The direction is written in [DESIGN.md](DESIGN.md).
+The page uses one navy palette with a single blue accent. The hero is a quiet bar field in those tones. The direction is written in [DESIGN.md](DESIGN.md).
 
 ## Run it on Windows Git Bash
 
@@ -43,6 +43,8 @@ At the top of that file:
 Empty email, LinkedIn, WhatsApp and photo stay visible as placeholders so you can see what is missing. GitHub is already set to https://github.com/makuyana.
 
 Project order is the order of the `projects` array. Listing titles, the WhatsApp thread and the classroom week are in the same file. Those scenes are previews, not live shops or classes.
+
+Every colour on the page comes from `palette` at the top of `src/site.ts`.
 
 ## Deploy for free
 

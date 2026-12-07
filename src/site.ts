@@ -57,6 +57,46 @@ export const site = {
   ],
 } as const;
 
+/**
+ * The only colours on the page. Components read these.
+ * Navy field, slate for secondary text, one blue for links, buttons and the hero.
+ */
+export const palette = {
+  bg: "#0b1220",
+  raised: "#111a2e",
+  card: "#162033",
+  ink: "#f8fafc",
+  secondary: "#94a3b8",
+  muted: "#7d8da3",
+  line: "rgba(148, 163, 184, 0.22)",
+  accent: "#3b82f6",
+  accentHover: "#60a5fa",
+  accentInk: "#0b1220",
+  slate: "#334155",
+  slateMid: "#475569",
+} as const;
+
+export function applyPalette() {
+  const root = document.documentElement;
+  const tokens: Record<string, string> = {
+    "--bg": palette.bg,
+    "--raised": palette.raised,
+    "--card": palette.card,
+    "--ink": palette.ink,
+    "--secondary": palette.secondary,
+    "--muted": palette.muted,
+    "--line": palette.line,
+    "--accent": palette.accent,
+    "--accent-hover": palette.accentHover,
+    "--accent-ink": palette.accentInk,
+    "--slate": palette.slate,
+    "--slate-mid": palette.slateMid,
+  };
+  for (const [name, value] of Object.entries(tokens)) {
+    root.style.setProperty(name, value);
+  }
+}
+
 export type ListingArt = "grate" | "bicycle" | "repair" | "tutor";
 
 export type Project =

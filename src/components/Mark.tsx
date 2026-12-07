@@ -1,25 +1,18 @@
-type Props = {
-  className?: string;
-  title?: string;
-};
+import { palette } from "../site";
 
-/** Fireplace mark from FelonzoBuy. The signature on this page. */
-export function Mark({ className, title }: Props) {
+/** One blue, three bars. The mark stays in the page palette. */
+export function Mark({ className }: { className?: string }) {
   return (
     <svg
       className={className ?? "mark"}
-      viewBox="0 0 64 64"
+      viewBox="0 0 20 16"
       width="20"
-      height="20"
-      aria-hidden={title ? undefined : true}
-      role={title ? "img" : undefined}
-      aria-label={title}
+      height="16"
+      aria-hidden="true"
     >
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M26 6h12v8H26zM8 14h48v32H8zM18 40V32a14 9 0 0 1 28 0v8H18zM4 46h56v8H4z"
-      />
+      <rect x="0" y="6" width="4" height="10" fill={palette.accent} />
+      <rect x="8" y="2" width="4" height="14" fill={palette.accent} />
+      <rect x="16" y="8" width="4" height="8" fill={palette.accent} />
     </svg>
   );
 }
